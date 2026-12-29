@@ -1,19 +1,36 @@
+// THE MENU: this is the only part you need to change
+const pages = [
+  { name: "home", link: "index.html" },
+  { name: "photography", link: "photography/index.html", sub: [
+    { name: "Wonderland", link: "photography/wonderland.html" },
+    { name: "Garden", link: "photography/garden.html" },
+  ]},
+  { name: "philosophy", link: "philosophy/index.html" },
+  { name: "ceramics", link: "ceramics/index.html" },
+  { name: "other work", link: "other-work/index.html" },
+  { name: "about", link: "about.html" },
+];
+
 // The address of the folder that contains this file (the top of the website)
 const root = new URL(".", document.currentScript.src).href;
+
+// Turn one page of the list into a menu item, with a submenu if it has one
+function menuItem(page) {
+  const link = `<a href="${root}${page.link}">${page.name}</a>`;
+  if (!page.sub) return `<li>${link}</li>`;
+  return `
+    <li class="has-submenu">
+      ${link}
+      <ul class="submenu">${page.sub.map(menuItem).join("")}</ul>
+    </li>`;
+}
 
 // Fill the empty <header> of the page
 document.querySelector("header").innerHTML = `
   <p><a href="${root}index.html">Anaïs Giannuzzo</a></p>
   <button class="menu-button" aria-label="Menu" aria-expanded="false">☰</button>
   <nav>
-    <ul>
-      <li><a href="${root}index.html">home</a></li>
-      <li><a href="${root}photography/index.html">photography</a></li>
-      <li><a href="${root}philosophy/index.html">philosophy</a></li>
-      <li><a href="${root}ceramics/index.html">ceramics</a></li>
-      <li><a href="${root}other-work/index.html">other work</a></li>
-      <li><a href="${root}about.html">about</a></li>
-    </ul>
+    <ul>${pages.map(menuItem).join("")}</ul>
   </nav>
 `;
 
