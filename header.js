@@ -4,7 +4,7 @@ const pages = [
   { name: "photography", link: "photography/index.html", sub: [
     { name: "Wonderland", link: "photography/wonderland.html" },
     { name: "Garden", link: "photography/garden.html" },
-    { name: "Flou", link: "photography/flou.html" }, { name: "L'Univers de mon Grand-Père", link: "photography/l%27univers.html" }, { name: "Les Scènes", link: "photography/scenes.html" }
+    { name: "Flou", link: "photography/flou.html" }, { name: "L'Univers de mon Grand-Père", link: "photography/l%27univers.html" }, { name: "Les Scènes", link: "photography/scenes.html" }, { name: "Maison", link: "photography/maison.html" }
   ]},
   { name: "philosophy", link: "philosophy/index.html" },
   { name: "ceramics", link: "ceramics/index.html" },
