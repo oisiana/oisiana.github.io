@@ -1,5 +1,4 @@
-js
-// The address of the folder that contains this file (the top of the website)
+
 const root = new URL(".", document.currentScript.src).href;
 
 // Fill the empty <header> of the page
