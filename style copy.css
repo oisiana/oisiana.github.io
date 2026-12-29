@@ -1,0 +1,221 @@
+/* 1. FONTS: loaded from Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Source+Serif+4:wght@400;700&display=swap");
+
+/* The two fonts of the website: change them here */
+:root {
+  --title-font: "Inter", sans-serif;
+  --text-font: "Source Serif 4", serif;
+}
+
+/* 2. THE WHOLE PAGE */
+body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  font-family: var(--text-font);
+  font-size: 18px;
+  line-height: 1.6;
+  color: #222222;
+  background-color: #ffffff;
+}
+
+/* 3. HEADINGS */
+h1, h2 {
+  font-family: var(--title-font);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 20px;
+  margin-top: 40px;
+}
+
+/* 4. LINKS */
+a {
+  color: inherit;
+}
+
+/* 5. HEADER: your name on the left, the menu on the right */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 40px;
+  margin-bottom: 60px;
+  white-space: nowrap;
+}
+
+header p {
+  margin: 0;
+  font-family: var(--title-font);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+header a {
+  text-decoration: none;
+}
+
+header a:hover {
+  text-decoration: underline;
+}
+
+nav ul {
+  display: flex;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-button {
+  display: none;
+}
+
+/* Small screens: the button replaces the menu */
+@media (max-width: 950px) {
+  header {
+    flex-wrap: wrap;
+  }
+
+  header p {
+    font-size: 26px;
+  }
+
+  .menu-button {
+    display: block;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: 26px;
+    cursor: pointer;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+  }
+
+  nav.open {
+    display: block;
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+}
+
+/* 6. PHOTOS: never wider than the page */
+figure {
+  margin: 0 0 40px 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 7. GALLERY: a grid of square photos */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.gallery button {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.gallery button:hover img {
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+
+/* 8. CLOSE-UP: the large photo on top of the page */
+.closeup {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.closeup[open] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.closeup img {
+  max-width: calc(100vw - 160px);
+  max-height: 90vh;
+  cursor: pointer;
+}
+
+.closeup button {
+  position: absolute;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #222222;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.closeup .previous {
+  left: 16px;
+}
+
+.closeup .next {
+  right: 16px;
+}
+
+@media (max-width: 600px) {
+  .closeup img {
+    max-width: calc(100vw - 24px);
+    max-height: 75vh;
+  }
+
+  .closeup button {
+    top: auto;
+    bottom: 24px;
+  }
+}
+
+/* 9. FOOTER */
+footer {
+  margin-top: 80px;
+  padding-top: 16px;
+  border-top: 1px solid #cccccc;
+  font-size: 15px;
+}
