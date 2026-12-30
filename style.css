@@ -39,6 +39,11 @@ a {
   color: inherit;
 }
 
+:focus-visible {
+  outline: 3px solid #e5b4c3;
+  outline-offset: 3px;
+}
+
 /* 5. HEADER: your name on the left, the menu on the right */
 header {
   display: flex;
