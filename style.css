@@ -123,6 +123,13 @@ img {
   height: auto;
 }
 
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  -webkit-touch-callout: none;
+}
+
 /* 7. GALLERY: a grid of square photos */
 .gallery {
   display: grid;

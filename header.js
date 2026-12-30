@@ -44,3 +44,12 @@ menuButton.addEventListener("click", () => {
   menuButton.setAttribute("aria-expanded", isOpen);
   menuButton.textContent = isOpen ? "✕" : "☰";
 });
+
+// Discourage saving: no right-click menu and no dragging on photos
+document.addEventListener("contextmenu", (event) => {
+  if (event.target.tagName === "IMG") event.preventDefault();
+});
+
+document.addEventListener("dragstart", (event) => {
+  if (event.target.tagName === "IMG") event.preventDefault();
+});
