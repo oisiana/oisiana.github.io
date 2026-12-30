@@ -143,6 +143,14 @@ img {
   object-fit: cover;
 }
 
+.gallery.horizontal img {
+  aspect-ratio: 8 / 6;
+}
+
+.gallery.vertical img {
+  aspect-ratio: 6 / 8;
+}
+
 .gallery button:hover img {
   opacity: 0.85;
 }
