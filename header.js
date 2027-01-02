@@ -12,7 +12,9 @@ const pages = [
   { name: "Events", link: "philosophy/index.html#events" },
   { name: "Posters", link: "philosophy/index.html#posters" },
 ]},
-  { name: "ceramics", link: "ceramics/index.html" },
+ { name: "ceramics", link: "ceramics/index.html", sub: [
+  { name: "Creatures", link: "ceramics/creatures.html" },
+]},
   { name: "other work", link: "other-work/index.html" },
   { name: "about", link: "about.html" },
 ];

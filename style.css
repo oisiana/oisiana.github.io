@@ -3,8 +3,19 @@
 
 /* The two fonts of the website: change them here */
 :root {
-   --title-font: "Inter", sans-serif;
+  --title-font: "Inter", sans-serif;
   --text-font: "Karla", sans-serif;
+  --text: #222222;
+  --page: #ffffff;
+  --veil: rgba(255, 255, 255, 0.85);
+}
+
+/* The dark world: same names, other colours */
+.dark {
+  --text: #f2f0eb;
+  --page: #0d0d0d;
+  --veil: rgba(13, 13, 13, 0.85);
+  color-scheme: dark;
 }
 
 /* 2. THE WHOLE PAGE */
@@ -15,8 +26,8 @@ body {
   font-family: var(--text-font);
   font-size: 18px;
   line-height: 1.6;
-  color: #222222;
-  background-color: #ffffff;
+  color: var(--text);
+  background-color: var(--page);
 }
 
 /* 3. HEADINGS */
@@ -208,7 +219,7 @@ img {
   margin: 0;
   padding: 0;
   border: none;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--veil);
 }
 
 .closeup[open] {
@@ -232,7 +243,7 @@ img {
   padding: 0;
   border: none;
   background: none;
-  color: #222222;
+  color: var(--text);
   font-size: 30px;
   cursor: pointer;
 }
@@ -285,7 +296,7 @@ nav .submenu {
     left: -16px;
     z-index: 10;
     padding: 12px 16px;
-    background-color: rgba(255, 255, 255, 0.8);
+    background-color: background-color: var(--veil);
   }
 
   .has-submenu:hover .submenu,
@@ -325,8 +336,7 @@ nav .submenu a[href$="commissions.html"] {
   left: 0;
   bottom: 0;
   padding: 4px 10px;
-  background-color: rgba(255, 255, 255, 0.8);
-  opacity: 0;
+  background-color: var(--veil);
 }
 
 .card:hover span,
@@ -423,5 +433,55 @@ aside ul {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 20px;
+  }
+}
+
+/* 16. CERAMICS: a dark room, one large photo per series */
+.room {
+  display: block;
+  width: 65%;
+  margin-bottom: 120px;
+  text-decoration: none;
+}
+
+.room:nth-child(even) {
+  margin-left: auto;
+}
+
+.room h2 {
+  margin: 12px 0 0;
+}
+
+/* With a mouse: the photo lights up when you point at it */
+@media (hover: hover) {
+  .room img {
+    filter: brightness(0.6);
+    transition: filter 0.6s;
+  }
+
+  .room:hover img,
+  .room:focus-visible img {
+    filter: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .room {
+    width: 100%;
+    margin-bottom: 60px;
+  }
+}
+
+/* Entering: the page goes from white to black */
+@media (prefers-reduced-motion: no-preference) {
+  .entering body {
+    animation: lights-out 1.5s;
+  }
+}
+
+@keyframes lights-out {
+  from {
+    color: #222222;
+    background-color: #ffffff;
   }
 }
