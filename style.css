@@ -378,3 +378,40 @@ section p {
 .gallery.posters img.wide {
   width: calc(100% - 32px);
 }
+
+/* 15. TWO COLUMNS: text on the left, contact on the right */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 80px;
+}
+
+aside {
+  position: sticky;
+  top: 40px;
+  align-self: start;
+  padding-left: 24px;
+  border-left: 1px solid #cccccc;
+  font-size: 16px;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0 0 14px;
+}
+
+@media (max-width: 950px) {
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  aside {
+    position: static;
+    padding-left: 0;
+    border-left: none;
+  }
+}
