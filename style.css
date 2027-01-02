@@ -379,10 +379,10 @@ section p {
   width: calc(100% - 32px);
 }
 
-/* 15. TWO COLUMNS: text on the left, contact on the right */
+/* 15. TWO COLUMNS: text on the left, contact box on the right */
 .columns {
   display: grid;
-  grid-template-columns: 1fr 260px;
+  grid-template-columns: 1fr 200px;
   gap: 80px;
 }
 
@@ -390,19 +390,23 @@ aside {
   position: sticky;
   top: 40px;
   align-self: start;
-  padding-left: 24px;
-  border-left: 1px solid #cccccc;
-  font-size: 16px;
+  margin-top: 40px;
+  padding: 20px 24px;
+  background-color: #f6f6f4;
 }
 
-dt {
-  font-weight: 700;
+aside h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
 }
 
-dd {
-  margin: 0 0 14px;
+aside ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
+/* Small screens: the box comes first, with the links side by side */
 @media (max-width: 950px) {
   .columns {
     grid-template-columns: 1fr;
@@ -411,7 +415,13 @@ dd {
 
   aside {
     position: static;
-    padding-left: 0;
-    border-left: none;
+    order: -1;
+    margin-top: 0;
+  }
+
+  aside ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
   }
 }

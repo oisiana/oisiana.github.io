@@ -58,3 +58,8 @@ document.addEventListener("contextmenu", (event) => {
 document.addEventListener("dragstart", (event) => {
   if (event.target.tagName === "IMG") event.preventDefault();
 });
+
+// Put the email address together here, so that it isn't written in the pages
+document.querySelectorAll(".email").forEach((link) => {
+  link.href = `mailto:${link.dataset.name}@${link.dataset.site}`;
+});
