@@ -485,3 +485,48 @@ aside ul {
     background-color: #ffffff;
   }
 }
+
+/* 17. PIECES: cut-out ceramics floating in the dark */
+.pieces {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+  gap: 70px 40px;
+  margin-top: 60px;
+}
+
+.pieces a {
+  text-align: center;
+  text-decoration: none;
+}
+
+.pieces img {
+  margin: 0 auto;
+  max-height: 75vh;
+  filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.3));
+  transition: scale 0.6s;
+}
+
+.pieces a:hover img {
+  scale: 1.06;
+}
+
+/* With a mouse: the name only shows when you point at the piece */
+@media (hover: hover) {
+  .pieces span {
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+
+  .pieces a:hover span,
+  .pieces a:focus-visible span {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .pieces {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 16px;
+  }
+}
