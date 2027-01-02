@@ -13,7 +13,7 @@ const pages = [
   { name: "Posters", link: "philosophy/index.html#posters" },
 ]},
  { name: "ceramics", link: "ceramics/index.html", sub: [
-  { name: "Creatures", link: "ceramics/creatures.html" },
+  { name: "Creatures", link: "ceramics/creatures.html" }, { name: "Lampes Monstres", link: "ceramics/monstre-lampe.html" }, { name: "Pied de lampe", link: "ceramics/pied.html" }, { name: "Coraux des Abysses", link: "ceramics/corailnoir.html" }, 
 ]},
   { name: "other work", link: "other-work/index.html" },
   { name: "about", link: "about.html" },
