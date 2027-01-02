@@ -12,7 +12,7 @@ const series = [
   // Commissions
   { name: "Électron 2016", link: "commissions.html#electron-2016", photo: "electron-2016/electron-2016-", first: 1, last: 15 },
   { name: "Électron 2015", link: "commissions.html#electron-2015", photo: "electron-2015/electron-2015-", first: 1, last: 5 },
-  { name: "Bacchanales", link: "commissions.html#bacchanales", photo: "bacchanales/bacchanales-", first: 1, last: 8 },
+  { name: "Bacchanales", link: "commissions.html#bacchanales", photo: "bacchanales/bacchanales-", first: 1, last: 8, missing: [1] },
   { name: "FIFDH 2016", link: "commissions.html#fifdh-2016", photo: "fifdh-2016/fifdh-", first: 1, last: 17 },
   { name: "Mauvaise herbe", link: "commissions.html#mauvaise-herbe", photo: "mauvaiseherbe/mauvaiseherbe-", first: 1, last: 10 },
   { name: "La Comète", link: "commissions.html#comete", photo: "comete/onex-", first: 1, last: 11, tall: true },
