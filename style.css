@@ -339,3 +339,42 @@ nav .submenu a[href$="commissions.html"] {
     aspect-ratio: 11 / 30;
   }
 }
+
+/* 14. PHILOSOPHY */
+section p {
+  max-width: 700px;
+}
+
+.entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entries li {
+  margin-bottom: 20px;
+}
+
+.entries p {
+  margin: 2px 0 0;
+}
+
+/* Posters: shown whole, in their own format (A4, A3...) */
+.gallery.posters {
+  align-items: start;
+  gap: 32px;
+}
+
+.gallery.posters img {
+  aspect-ratio: auto;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* A horizontal poster: two columns wide, same height as the others */
+.gallery.posters button:has(.wide) {
+  grid-column: span 2;
+}
+
+.gallery.posters img.wide {
+  width: calc(100% - 32px);
+}
