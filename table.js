@@ -2,18 +2,18 @@
 const series = [
   { name: "Wonderland", link: "wonderland.html", photo: "wonderland/wonderland-", first: 1, last: 10, missing: [2] },
   { name: "Garden", link: "garden.html", photo: "garden/garden-", first: 1, last: 45, missing: [2, 3, 7, 10, 11, 13, 14, 15, 18, 19, 21, 22, 27, 29, 33, 35, 36, 39, 40, 41, 44] },
-    { name: "Bacchanales", link: "commissions.html#bacchanales", photo: "bacchanales/bacchanales-", first: 1, last: 8, missing: [2] },
-  { name: "FIFDH 2016", link: "commissions.html#fifdh-2016", photo: "fifdh-2016/fifdh-", first: 1, last: 17, missing: [2, 4] },
   { name: "Les Scènes", link: "scenes.html", photo: "scenes/scenes-", first: 1, last: 12, digits: 1 },
   { name: "Maison", link: "maison.html", photo: "maison/maison-", first: 1, last: 8, tall: true },
   { name: "Enquête", link: "californie.html", photo: "californie2013/californie-", first: 1, last: 17 },
   { name: "Raumsammlung", link: "futur.html", photo: "futur/futur-", first: 50, last: 98 },
+  { name: "Flou", link: "flou.html", photo: "flou/flou-", first: 1, last: 8, tall: true },
+  { name: "L'Univers de mon Grand-Père", link: "l%27univers.html", photo: "l'univers/nonno-", first: 1, last: 6, tall: true },
 
   // Commissions
   { name: "Électron 2016", link: "commissions.html#electron-2016", photo: "electron-2016/electron-2016-", first: 1, last: 15 },
   { name: "Électron 2015", link: "commissions.html#electron-2015", photo: "electron-2015/electron-2015-", first: 1, last: 5 },
-  { name: "Bacchanales", link: "commissions.html#bacchanales", photo: "bacchanales/bacchanales-", first: 1, last: 8, missing: [1] },
-  { name: "FIFDH 2016", link: "commissions.html#fifdh-2016", photo: "fifdh-2016/fifdh-", first: 1, last: 17 },
+  { name: "Bacchanales", link: "commissions.html#bacchanales", photo: "bacchanales/bacchanales-", first: 1, last: 8, missing: [2] },
+  { name: "FIFDH 2016", link: "commissions.html#fifdh-2016", photo: "fifdh-2016/fifdh-", first: 1, last: 17, missing: [2, 4] },
   { name: "Mauvaise herbe", link: "commissions.html#mauvaise-herbe", photo: "mauvaiseherbe/mauvaiseherbe-", first: 1, last: 10 },
   { name: "La Comète", link: "commissions.html#comete", photo: "comete/onex-", first: 1, last: 11, tall: true },
 ];

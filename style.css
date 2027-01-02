@@ -333,10 +333,17 @@ nav .submenu a[href$="commissions.html"] {
 /* The name of the series: only visible with the mouse or keyboard */
 .card span {
   position: absolute;
-  left: 0;
-  bottom: 0;
-  padding: 4px 10px;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: max-content;
+  max-width: 90%;
+  box-sizing: border-box;
+  padding: 4px 12px;
   background-color: var(--veil);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s;
 }
 
 .card:hover span,
