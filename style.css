@@ -296,7 +296,7 @@ nav .submenu {
     left: -16px;
     z-index: 10;
     padding: 12px 16px;
-    background-color: background-color: var(--veil);
+    background-color: var(--veil);
   }
 
   .has-submenu:hover .submenu,

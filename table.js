@@ -1,9 +1,9 @@
 // THE SERIES: change this when you add a series or photos
 const series = [
-  { name: "Wonderland", link: "wonderland.html", photo: "wonderland/wonderland-", first: 1, last: 10 },
-  { name: "Garden", link: "garden.html", photo: "garden/garden-", first: 1, last: 45 },
-  { name: "Flou", link: "flou.html", photo: "flou/flou-", first: 1, last: 8, tall: true },
-  { name: "L'Univers de mon Grand-Père", link: "l%27univers.html", photo: "l'univers/nonno-", first: 1, last: 6, tall: true },
+  { name: "Wonderland", link: "wonderland.html", photo: "wonderland/wonderland-", first: 1, last: 10, missing: [2] },
+  { name: "Garden", link: "garden.html", photo: "garden/garden-", first: 1, last: 45, missing: [2, 3, 7, 10, 11, 13, 14, 15, 18, 19, 21, 22, 27, 29, 33, 35, 36, 39, 40, 41, 44] },
+    { name: "Bacchanales", link: "commissions.html#bacchanales", photo: "bacchanales/bacchanales-", first: 1, last: 8, missing: [2] },
+  { name: "FIFDH 2016", link: "commissions.html#fifdh-2016", photo: "fifdh-2016/fifdh-", first: 1, last: 17, missing: [2, 4] },
   { name: "Les Scènes", link: "scenes.html", photo: "scenes/scenes-", first: 1, last: 12, digits: 1 },
   { name: "Maison", link: "maison.html", photo: "maison/maison-", first: 1, last: 8, tall: true },
   { name: "Enquête", link: "californie.html", photo: "californie2013/californie-", first: 1, last: 17 },
@@ -43,7 +43,11 @@ let highest = 10;
 
 // The address of one random photo of a series
 function randomPhoto(s) {
-  const number = s.first + Math.floor(Math.random() * (s.last - s.first + 1));
+  const missing = s.missing || [];
+  let number;
+  do {
+    number = s.first + Math.floor(Math.random() * (s.last - s.first + 1));
+  } while (missing.includes(number));
   return `../images/${s.photo}${String(number).padStart(s.digits || 2, "0")}.jpg`;
 }
 
