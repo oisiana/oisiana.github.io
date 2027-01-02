@@ -76,9 +76,18 @@ function addCard(s, place) {
   table.append(card);
 }
 
+// Personal work gets the largest places, commissions the smaller ones
+function arrange(list, spots) {
+  const isCommission = (s) => s.link.startsWith("commissions.html");
+  const personal = shuffle(list.filter((s) => !isCommission(s)));
+  const commissions = shuffle(list.filter(isCommission));
+  const largestFirst = [...spots].sort((a, b) => b[2] * b[3] - a[2] * a[3]);
+  [...personal, ...commissions].forEach((s, n) => addCard(s, largestFirst[n]));
+}
+
 // Tall series get the tall places, the others get the wide places
-shuffle(series.filter((s) => s.tall)).forEach((s, n) => addCard(s, places.tall[n]));
-shuffle(series.filter((s) => !s.tall)).forEach((s, n) => addCard(s, places.wide[n]));
+arrange(series.filter((s) => s.tall), places.tall);
+arrange(series.filter((s) => !s.tall), places.wide);
 
 // The mouse pushes a photo a little. Hold the button to carry it.
 function makeMovable(card) {
